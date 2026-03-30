@@ -1,0 +1,9 @@
+# Block direct browser access to AJAX handlers
+# Only allow requests with XMLHttpRequest header or from same origin
+
+RewriteEngine On
+
+# Allow only POST requests from same site (basic protection)
+RewriteCond %{HTTP_X_REQUESTED_WITH} !XMLHttpRequest [NC]
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteRule ^ - [F,L]
